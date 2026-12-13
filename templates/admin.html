@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% block content %}
+<div class="section-head"><div><span class="eyebrow">ADMINISTRATION</span><h1>Admin dashboard</h1><p>Manage staff accounts, local-body assignments and platform-wide access.</p></div></div>
+<div class="cards admin-metrics">
+  <div class="issue-card"><span class="tag">PEOPLE</span><h2>{{ total_staff }}</h2><p>Total staff</p></div>
+  <div class="issue-card"><span class="tag">ASSIGNMENTS</span><h2>{{ assigned_staff }}</h2><p>Assigned staff</p></div>
+  <div class="issue-card"><span class="tag">ACTION NEEDED</span><h2>{{ unassigned_staff }}</h2><p>Unassigned staff</p></div>
+  <div class="issue-card"><span class="tag">PLATFORM</span><h2>{{ total_complaints }}</h2><p>Total complaints</p></div>
+</div>
+<div class="admin-columns">
+<section class="form-wrap admin-panel"><span class="eyebrow">STAFF MANAGEMENT</span><h2>Create staff account</h2>
+<form method="post" action="{{ url_for('admin_create_staff') }}">
+<label>Full name<input name="name" required minlength="2"></label>
+<label>Email<input type="email" name="email" required></label>
+<label>Temporary password<input type="password" name="password" required minlength="8" autocomplete="new-password"><small>At least 8 characters.</small></label>
+<label>District<select name="district" class="district-select" required><option value="">Select district</option>{% for d in districts %}<option value="{{d}}">{{d}}</option>{% endfor %}</select></label>
+<label>Municipality / local body<select name="local_body_id" class="body-select" required><option value="">Select local body</option>{% for b in bodies %}<option value="{{b.id}}" data-district="{{b.district}}">{{b.name}} — {{b.district}}</option>{% endfor %}</select></label>
+<button class="btn">Create staff account</button></form></section>
+<section class="admin-panel"><span class="eyebrow">ROLE-BASED ACCESS</span><h2>Account permissions</h2>
+<div class="table-wrap"><table><thead><tr><th>Account</th><th>Access</th></tr></thead><tbody>
+<tr><td><b>Admin</b></td><td>All districts and staff</td></tr>
+<tr><td><b>Coimbatore staff</b></td><td>Assigned Coimbatore local body</td></tr>
+<tr><td><b>Chennai staff</b></td><td>Assigned Chennai local body</td></tr>
+<tr><td><b>Madurai staff</b></td><td>Assigned Madurai local body</td></tr>
+<tr><td><b>Citizens</b></td><td>Submit and track own complaints</td></tr>
+</tbody></table></div>
+<p class="muted">Staff access is scoped to the local body assigned to their account. The district and local-body labels above illustrate the role model; the actual assignment is shown below.</p></section>
+</div>
+<section class="admin-panel staff-list"><div class="section-head"><div><span class="eyebrow">ALL STAFF</span><h2>Staff accounts and assignments</h2></div><span class="tag">{{ staff_rows|length }} accounts</span></div>
+<div class="table-wrap"><table><thead><tr><th>Staff member</th><th>Current assignment</th><th>Change assignment</th></tr></thead><tbody>
+{% for staff in staff_rows %}<tr><td><b>{{staff.name}}</b><small>{{staff.email}}</small></td><td>{% if staff.local_body_id %}{{staff.body_name}}<small>{{staff.district}}</small>{% else %}<span class="status submitted">Unassigned</span>{% endif %}</td><td><form class="assignment-form" method="post" action="{{url_for('admin_update_assignment',staff_id=staff.id)}}"><select name="district" class="district-select" required><option value="">District</option>{% for d in districts %}<option value="{{d}}" {% if staff.district==d %}selected{% endif %}>{{d}}</option>{% endfor %}</select><select name="local_body_id" class="body-select" required><option value="">Local body</option>{% for b in bodies %}<option value="{{b.id}}" data-district="{{b.district}}" {% if staff.local_body_id==b.id %}selected{% endif %}>{{b.name}}</option>{% endfor %}</select><button class="btn small">Save</button></form></td></tr>
+{% else %}<tr><td colspan="3">No staff accounts yet. Create the first staff account above.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<script>
+document.querySelectorAll('form').forEach(form => {
+  const district = form.querySelector('.district-select');
+  const body = form.querySelector('.body-select');
+  if (!district || !body) return;
+  const filterBodies = () => {
+    [...body.options].forEach((option, index) => {
+      if (!option.value) return;
+      option.hidden = option.dataset.district !== district.value;
+      option.disabled = option.hidden;
+    });
+    if (body.selectedOptions[0]?.disabled) body.value = '';
+  };
+  district.addEventListener('change', filterBodies);
+  filterBodies();
+});
+</script>
+{% endblock %}

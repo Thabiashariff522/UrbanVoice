@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block content %}<div class="form-wrap wide"><span class="eyebrow">{{t('MAKE YOUR VOICE HEARD')}}</span><h1>{{t('Report a civic issue')}}</h1><p class="muted">{{t('Share the location and details. Avoid including private or sensitive information.')}}</p><form method="post" enctype="multipart/form-data">
+<label>{{t('District')}}<select name="district" id="district" required><option value="">{{t('Select district')}}</option>{% for d in districts %}<option value="{{d}}">{{t(d)}}</option>{% endfor %}</select></label>
+<label>{{t('Local body')}}<select name="local_body_id" id="local_body_id" required disabled><option value="">{{t('Select a local body')}}</option>{% for b in bodies %}<option value="{{b.id}}" data-district="{{b.district}}" data-wards="{{b.ward_count}}">{{t(b.body_type)}} · {{b.name}}</option>{% endfor %}</select></label>
+<label>{{t('Ward number')}}<input type="number" name="ward" min="1" required placeholder="{{t('Enter ward number')}}"></label>
+<label>{{t('Category')}}<select name="category" required><option value="">{{t('Select category')}}</option>{% for x in categories %}<option value="{{x}}">{{t(x)}}</option>{% endfor %}</select></label>
+<label>{{t('Short title')}}<input name="title" minlength="4" maxlength="120" required placeholder="{{t('e.g. Streetlight not working')}}"></label>
+<label>{{t('Description')}}<textarea name="description" rows="5" minlength="10" required placeholder="{{t('Explain the issue and nearby landmark (do not include private details).')}}"></textarea></label>
+<div class="two"><label>{{t('Latitude')}}<input id="lat" name="latitude" readonly placeholder="{{t('Optional GPS')}}"></label><label>{{t('Longitude')}}<input id="lon" name="longitude" readonly placeholder="{{t('Optional GPS')}}"></label></div><button type="button" class="btn secondary" onclick="getLocation()">{{t('Use my current location')}}</button><small id="gpsmsg">{{t('GPS is optional. Your browser will ask permission.')}}</small>
+<label>{{t('Before-repair photo')}} <input type="file" name="before_photo" accept=".jpg,.jpeg,.png,.webp"></label><small>{{t('Optional · JPG/PNG/WEBP · max 5 MB')}}</small><button class="btn">{{t('Submit complaint')}}</button></form></div>
+<script>
+const districtSelect=document.getElementById('district');
+const bodySelect=document.getElementById('local_body_id');
+const wardInput=document.querySelector('input[name="ward"]');
+const allBodyOptions=[...bodySelect.options].slice(1);
+districtSelect.addEventListener('change',()=>{
+  bodySelect.innerHTML='<option value="">{{t("Select a local body")}}</option>';
+  const matches=allBodyOptions.filter(o=>o.dataset.district===districtSelect.value);
+  matches.forEach(o=>bodySelect.add(o.cloneNode(true)));
+  bodySelect.disabled=matches.length===0;
+  wardInput.value=''; wardInput.removeAttribute('max');
+});
+bodySelect.addEventListener('change',()=>{
+  const opt=bodySelect.selectedOptions[0];
+  if(opt && opt.dataset.wards){wardInput.max=opt.dataset.wards;wardInput.placeholder='1 – '+opt.dataset.wards;}
+  else {wardInput.removeAttribute('max');wardInput.placeholder='{{t("Enter ward number")}}';}
+  wardInput.value='';
+});
+function getLocation(){const m=document.getElementById('gpsmsg');if(!navigator.geolocation){m.textContent='{{ "இந்த உலாவியில் இருப்பிட வசதி இல்லை." if lang=="ta" else "Location is not supported by this browser." }}';return;}m.textContent='{{ "அனுமதி கோரப்படுகிறது…" if lang=="ta" else "Requesting permission…" }}';navigator.geolocation.getCurrentPosition(p=>{document.getElementById('lat').value=p.coords.latitude.toFixed(6);document.getElementById('lon').value=p.coords.longitude.toFixed(6);m.textContent='{{ "இருப்பிடம் சேர்க்கப்பட்டது." if lang=="ta" else "Location added." }}'},()=>m.textContent='{{ "இருப்பிடம் பகிரப்படவில்லை. GPS இல்லாமலும் சமர்ப்பிக்கலாம்." if lang=="ta" else "Location not shared. You can submit without GPS." }}');}</script>{% endblock %}
