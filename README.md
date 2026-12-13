@@ -131,3 +131,23 @@ Suggestions are stored in the SQLite `suggestions` table. The table now includes
 - Admin routes are restricted to the `admin` role. Staff retain their existing complaint/suggestion dashboards and can access only complaints and suggestions for their assigned local body. Citizens retain their own complaint and suggestion areas.
 - Public registration continues to create citizen accounts only. Staff accounts are created by an administrator.
 - The default admin password is a demonstration credential. Change it before any deployment; use a strong secret key, HTTPS, CSRF protection, rate limiting and audit logging before real-world use.
+## 👩‍💻 Project Team
+
+**UrbanVoice – Team Members**
+
+All four team members collaboratively contributed to the design, development, implementation, testing, and documentation of this project.
+
+| S.No | Team Member | Role |
+|---|---|---|
+| 1 | Thabia BS | Co-Developer |
+| 2 | Prabha A | Co-Developer |
+| 3 | Kavipriya M | Co-Developer |
+| 4 | Meera Jasmine D | Co-Developer |
+
+**Institution:** Anna University Regional Campus, Madurai
+
+**Department:** Computer Science and Engineering (AI & ML)
+
+**Technologies Used:** Python, Flask, SQLite, HTML, CSS, JavaScript
+
+**Contribution:** Equal contribution by all four team members.
