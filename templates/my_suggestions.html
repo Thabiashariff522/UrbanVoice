@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<span class="eyebrow">{{t('CITIZEN SPACE')}}</span><h1>{{t('My suggestions')}}</h1>
+<p class="muted">{{t('Your suggestions and municipal responses appear here.')}}</p>
+<div class="cards">{% for s in rows %}<article class="issue-card"><div class="card-top"><span class="tag">{{s.body_name}}</span><span class="status {{s.status|lower|replace(' ','-')}}">{{t(s.status)}}</span></div><h3>{{s.subject}}</h3><p>{{s.body}}</p>{% if s.staff_response %}<div class="score-note"><b>{{t('Staff response')}}</b><p>{{s.staff_response}}</p></div>{% endif %}<small>{{s.created_at[:10]}}{% if s.updated_at %} · Updated {{s.updated_at[:10]}}{% endif %}</small></article>{% else %}<div class="empty">{{t('No suggestions yet.')}}</div>{% endfor %}</div>{% endblock %}

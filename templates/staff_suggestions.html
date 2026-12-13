@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<span class="eyebrow">{{t('MUNICIPAL WORKSPACE')}}</span><h1>{{t('Suggestion dashboard')}}</h1>
+<p class="muted">Review citizen ideas and record a clear decision or implementation update.</p>
+<div class="table-wrap"><table><thead><tr><th>{{t('Subject')}} / {{t('Suggestion')}}</th><th>{{t('Citizen')}}</th><th>{{t('Local body')}}</th><th>{{t('Submitted')}}</th><th>{{t('Update')}}</th></tr></thead><tbody>
+{% for s in rows %}<tr><td><b>{{s.subject}}</b><p>{{s.body}}</p>{% if s.staff_response %}<small>{{t('Staff response')}}: {{s.staff_response}}</small>{% endif %}</td><td>{{s.citizen_name}}</td><td>{{s.body_name}}<small>{{t(s.district)}}</small></td><td><span class="status">{{t(s.status)}}</span><small>{{s.created_at[:10]}}</small></td><td><form method="post" action="{{url_for('update_suggestion',suggestion_id=s.id)}}"><select name="status">{% for st in suggestion_statuses %}<option value="{{st}}" {% if st==s.status %}selected{% endif %}>{{t(st)}}</option>{% endfor %}</select><textarea name="staff_response" rows="3" maxlength="1000" placeholder="{{t('Staff response')}}">{{s.staff_response or ''}}</textarea><button class="btn small">{{t('Update suggestion')}}</button></form></td></tr>{% else %}<tr><td colspan="5">{{t('No suggestions yet.')}}</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

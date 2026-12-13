@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: urbanvoice
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: URBANVOICE_SECRET
+        generateValue: true
+      - key: URBANVOICE_DATA_DIR
+        value: /var/data
+    disk:
+      name: urbanvoice-data
+      mountPath: /var/data
+      sizeGB: 1
