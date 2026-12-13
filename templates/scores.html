@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<span class="eyebrow">{{t('COMMUNITY INDICATORS')}}</span><h1>{{t('Local-body scores')}}</h1>
+<p class="muted">{{t('25 municipal corporations seeded from the reference list.')}} {{t('Project-generated indicators only — not official government ratings.')}}</p>
+<div class="score-note"><h2>{{t('How scores improve')}}</h2>
+<p>{{t('EcoScore rewards environmental issue resolution and citizen confirmation.')}}</p>
+<ul><li>{{t('Citizens: report genuine issues in the correct ward and confirm whether repairs are complete.')}}</li><li>{{t('Municipal staff: update progress promptly and resolve environmental issues with evidence.')}}</li></ul>
+<p>{{t('GeoScore rewards coverage across wards and staff action in reported wards. GPS is optional and never earns points.')}}</p></div>
+<div class="cards">{% for x in results %}<div class="issue-card"><span class="tag">{{t(x.row.body_type)}}</span><h3>{{x.row.name}}</h3><p>{{t(x.row.district)}} · {{x.row.ward_count}} {{t('Wards')}}</p>
+<div class="scoreline"><span>{{t('EcoScore')}}</span><b>{% if x.eco is not none %}{{x.eco}} / 100{% else %}{{t('No data yet')}}{% endif %}</b></div><div class="meter"><i style="width:{{x.eco or 0}}%"></i></div>
+<div class="scoreline"><span>{{t('GeoScore')}}</span><b>{% if x.geo is not none %}{{x.geo}} / 100{% else %}{{t('No data yet')}}{% endif %}</b></div><div class="meter blue"><i style="width:{{x.geo or 0}}%"></i></div>
+<small>{{x.total or 0}} {{t('reports ·')}} {{x.eco_resolved or 0}} / {{x.eco_total or 0}} environmental reports resolved · {{x.votes or 0}} {{t('feedback votes')}}</small></div>{% endfor %}</div>
+<p class="muted">{{t('Environmental categories counted in EcoScore: water supply, garbage, plastic waste, drainage, public toilets, parks & trees, tree cutting, air pollution and water wastage.')}} {{t('Road damage and street lights contribute to GeoScore but are not counted as environmental reports in EcoScore.')}} {{t('EcoScore: 70% environmental issue resolution + 30% citizen confirmation (when feedback exists).')}} {{t('GeoScore: 50% ward coverage + 50% staff action across reported wards. Scores are prototype indicators, not official ratings.')}}</p>
+{% endblock %}
