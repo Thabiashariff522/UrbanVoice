@@ -15,11 +15,11 @@ UPLOAD_DIR = os.path.join(DATA_DIR, "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 app = Flask(__name__)
-@app.route('/google8c8e84fd926a6237.html')
+@app.route('/googlee4699d4c6c964db6.html')
 def google_verification():
     return send_from_directory(
         app.root_path,
-        'google8c8e84fd926a6237.html'
+        'googlee4699d4c6c964db6.html'
     )
 _secret = os.environ.get("URBANVOICE_SECRET")
 if not _secret and os.environ.get("RENDER"):
