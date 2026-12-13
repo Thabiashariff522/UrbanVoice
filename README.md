@@ -155,10 +155,10 @@ UrbanVoice – Team Members
 All four team members collaboratively contributed to the design, development, implementation, testing, and documentation of this project.
 
 S.No| Team Member | Role
-1| THABIA BS| Co-Developer
-2| PRABHA A| Co-Developer
-3| KAVIPRIYA M| Co-Developer
-4| MEERA JASMINE D| Co-Developer
+1| THABIA BS | Co-Developer
+2| PRABHA A | Co-Developer
+3| KAVIPRIYA M | Co-Developer
+4| MEERA JASMINE D | Co-Developer
 
 Institution: Anna University Regional Campus, Madurai
 
