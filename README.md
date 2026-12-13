@@ -148,3 +148,22 @@ The persistent disk stores the SQLite database and uploaded photos across restar
 - Do not upload real citizen personal data or sensitive photos.
 - This is a student prototype, not an official government complaint channel.
 - The current prototype still needs additional production controls such as CSRF protection, rate limiting, staff role scoping, audit logs, moderation, backups and a privacy/retention policy.
+👩‍💻 Project Team
+
+UrbanVoice – Team Members
+
+All four team members collaboratively contributed to the design, development, implementation, testing, and documentation of this project.
+
+S.No| Team Member | Role
+1| THABIA BS| Co-Developer
+2| PRABHA A| Co-Developer
+3| KAVIPRIYA M| Co-Developer
+4| MEERA JASMINE D| Co-Developer
+
+Institution: Anna University Regional Campus, Madurai
+
+Department: Computer Science and Engineering (AI & ML)
+
+Technologies Used: Python, Flask, SQLite, HTML, CSS, JavaScript
+
+Contribution: Equal contribution by all four team members.
